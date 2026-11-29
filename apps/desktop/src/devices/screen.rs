@@ -92,11 +92,11 @@ fn capture(
                 .map_err(|_| ShareFailure::Unavailable)?;
             future::or(async { closed.next().await; Err(ShareFailure::SourceClosed) }, async {
                 let sources = deadline(portal.available_source_types(), Duration::from_secs(3)).await?
-                    .map_err(|_| ShareFailure::Unavailable)? & (SourceType::Monitor | SourceType::Window);
+                    .map_err(|_| ShareFailure::Unavailable)? & (SourceType::MONITOR | SourceType::WINDOW);
                 if sources.is_empty() { return Err(ShareFailure::Unavailable); }
                 deadline(portal.select_sources(&session, SelectSourcesOptions::default()
                     .set_sources(sources).set_multiple(false)
-                    .set_cursor_mode(CursorMode::Embedded).set_persist_mode(PersistMode::DoNot)), Duration::from_secs(90))
+                    .set_cursor_mode(CursorMode::EMBEDDED).set_persist_mode(PersistMode::DoNot)), Duration::from_secs(90))
                     .await?.map_err(|_| ShareFailure::PermissionDenied)?.response().map_err(|_| ShareFailure::Cancelled)?;
                 let sources = deadline(portal.start(&session, None, Default::default()), Duration::from_secs(90)).await?
                     .map_err(|_| ShareFailure::PermissionDenied)?.response().map_err(|_| ShareFailure::Cancelled)?;
