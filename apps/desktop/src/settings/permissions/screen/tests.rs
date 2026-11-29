@@ -259,9 +259,7 @@ fn portal_fixture_child() {
     let service = if matches!(case.as_str(), "no-bus" | "no-service") {
         None
     } else {
-        let builder = zbus::connection::Builder::session()
-            .name(PORTAL_NAME)
-            .unwrap();
+        let builder = zbus::connection::Builder::session().name(PORTAL_NAME);
         let builder = match case.as_str() {
             "no-interface" => builder.serve_at(PORTAL_PATH, OtherInterface),
             "bad-version" => builder.serve_at(PORTAL_PATH, BadVersion),
@@ -273,8 +271,7 @@ fn portal_fixture_child() {
                     session_calls: session_calls.clone(),
                 },
             ),
-        }
-        .unwrap();
+        };
         Some(async_io::block_on(builder.build()).unwrap())
     };
     let started = Instant::now();
