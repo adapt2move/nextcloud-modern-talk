@@ -201,33 +201,33 @@ impl PortalFixture {
 
     fn create_session(
         &self,
-        _options: HashMap<String, zbus::zvariant::OwnedValue>,
-    ) -> zbus::fdo::Result<zbus::zvariant::OwnedObjectPath> {
+        _options: HashMap<String, zbus::OwnedVariant>,
+    ) -> zbus::fdo::Result<zbus::OwnedObjectPath> {
         self.reject_session()
     }
 
     fn select_sources(
         &self,
-        _session: zbus::zvariant::ObjectPath<'_>,
-        _options: HashMap<String, zbus::zvariant::OwnedValue>,
-    ) -> zbus::fdo::Result<zbus::zvariant::OwnedObjectPath> {
+        _session: zbus::ObjectPath<'_>,
+        _options: HashMap<String, zbus::OwnedVariant>,
+    ) -> zbus::fdo::Result<zbus::OwnedObjectPath> {
         self.reject_session()
     }
 
     fn start(
         &self,
-        _session: zbus::zvariant::ObjectPath<'_>,
+        _session: zbus::ObjectPath<'_>,
         _parent_window: &str,
-        _options: HashMap<String, zbus::zvariant::OwnedValue>,
-    ) -> zbus::fdo::Result<zbus::zvariant::OwnedObjectPath> {
+        _options: HashMap<String, zbus::OwnedVariant>,
+    ) -> zbus::fdo::Result<zbus::OwnedObjectPath> {
         self.reject_session()
     }
 
     fn open_pipe_wire_remote(
         &self,
-        _session: zbus::zvariant::ObjectPath<'_>,
-        _options: HashMap<String, zbus::zvariant::OwnedValue>,
-    ) -> zbus::fdo::Result<zbus::zvariant::OwnedFd> {
+        _session: zbus::ObjectPath<'_>,
+        _options: HashMap<String, zbus::OwnedVariant>,
+    ) -> zbus::fdo::Result<zbus::OwnedFd> {
         self.reject_session()
     }
 }
@@ -259,10 +259,7 @@ fn portal_fixture_child() {
     let service = if matches!(case.as_str(), "no-bus" | "no-service") {
         None
     } else {
-        let builder = zbus::connection::Builder::session()
-            .unwrap()
-            .name(PORTAL_NAME)
-            .unwrap();
+        let builder = zbus::connection::Builder::session().name(PORTAL_NAME);
         let builder = match case.as_str() {
             "no-interface" => builder.serve_at(PORTAL_PATH, OtherInterface),
             "bad-version" => builder.serve_at(PORTAL_PATH, BadVersion),
@@ -274,8 +271,7 @@ fn portal_fixture_child() {
                     session_calls: session_calls.clone(),
                 },
             ),
-        }
-        .unwrap();
+        };
         Some(async_io::block_on(builder.build()).unwrap())
     };
     let started = Instant::now();

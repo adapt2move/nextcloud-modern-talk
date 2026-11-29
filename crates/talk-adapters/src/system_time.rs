@@ -34,7 +34,7 @@ fn zone() -> Result<TimeZone, LocalTimeError> {
 }
 
 pub fn time_label(seconds: u64) -> Option<String> {
-    let local = timestamp(seconds).ok()?.to_zoned(zone().ok()?);
+    let local = timestamp(seconds).ok()?.to_zoned_datetime(zone().ok()?);
     Some(format!("{:02}:{:02}", local.hour(), local.minute()))
 }
 
@@ -54,7 +54,7 @@ fn search_boundary_in(zone: &TimeZone, local: &str, end: bool) -> Result<Text<32
         .to_ambiguous_timestamp(date.at(0, 0, 0, 0))
         .compatible()
         .map_err(|_| LocalTimeError::Invalid)?;
-    if start.to_zoned(zone.clone()).date() != date {
+    if start.to_zoned_datetime(zone.clone()).date() != date {
         return Err(LocalTimeError::Skipped);
     }
     let at = if end {
@@ -83,7 +83,7 @@ fn same_day_in(zone: &TimeZone, first: u64, second: u64) -> bool {
     let (Ok(first), Ok(second)) = (timestamp(first), timestamp(second)) else {
         return false;
     };
-    first.to_zoned(zone.clone()).date() == second.to_zoned(zone.clone()).date()
+    first.to_zoned_datetime(zone.clone()).date() == second.to_zoned_datetime(zone.clone()).date()
 }
 
 /// The wall clock is read here, outside presentation. Timezone discovery never
@@ -99,7 +99,7 @@ fn timestamp(seconds: u64) -> Result<Timestamp, LocalTimeError> {
 }
 
 fn datetime_in(seconds: u64, zone: &TimeZone) -> Result<Text<32>, LocalTimeError> {
-    let local = timestamp(seconds)?.to_zoned(zone.clone());
+    let local = timestamp(seconds)?.to_zoned_datetime(zone.clone());
     Text::new(&format!(
         "{:04}-{:02}-{:02} {:02}:{:02}",
         local.year(),
@@ -127,7 +127,7 @@ fn resolve_in(
             .checked_add(1.hours())
             .map_err(|_| LocalTimeError::Invalid)?,
         DeadlineChoice::TomorrowMorning | DeadlineChoice::NextMondayMorning => {
-            let date = now.to_zoned(zone.clone()).date();
+            let date = now.to_zoned_datetime(zone.clone()).date();
             let days = if matches!(choice, DeadlineChoice::TomorrowMorning) {
                 1
             } else {
