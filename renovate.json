@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "ignorePaths": ["vendor/**", "tools/release/notices/**"]
+  "ignorePaths": ["vendor/**", "tools/release/notices/**"],
+  "packageRules": [
+    {
+      "description": "dbus-secret-service 4.2.0 requires libc >= 0.2.191, which removed the Linux libc::ENOATTR alias that GPUI's xattr 0.2.3 (via zed-async-tar) still uses. Cargo.toml keeps libc at 0.2.186 for that chain. Remove this rule together with the libc pin once GPUI no longer needs it.",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["dbus-secret-service"],
+      "allowedVersions": "<4.2.0"
+    }
+  ]
 }
