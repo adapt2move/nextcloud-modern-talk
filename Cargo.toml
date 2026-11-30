@@ -115,7 +115,7 @@ default-features = false
 features = ["crypto-rust"]
 
 [workspace.dependencies.secret-service]
-version = "=5.2.0"
+version = "=6.0.0"
 default-features = false
 features = ["crypto-rust"]
 
