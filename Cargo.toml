@@ -14,9 +14,9 @@ license = "EUPL-1.2"
 publish = false
 
 [workspace.dependencies]
-webrtc = { version = "=0.21.2", default-features = false, features = ["runtime-tokio", "crypto-ring"] }
+webrtc = { version = "=0.21.3", default-features = false, features = ["runtime-tokio", "crypto-ring"] }
 # Exact core types used by the released async crate (media samples/RTP/codecs).
-rtc = { version = "=0.21.2", default-features = false }
+rtc = { version = "=0.21.3", default-features = false }
 async-trait = "=0.1.92"
 futures-util = { version = "=0.3.34", default-features = false, features = ["std"] }
 tokio-tungstenite = { version = "=0.30.0", default-features = false, features = ["connect", "rustls-tls-native-roots"] }
