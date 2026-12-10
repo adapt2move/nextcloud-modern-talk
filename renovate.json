@@ -3,10 +3,16 @@
   "ignorePaths": ["vendor/**", "tools/release/notices/**"],
   "packageRules": [
     {
-      "description": "dbus-secret-service 4.2.0 requires libc >= 0.2.191, which removed the Linux libc::ENOATTR alias that GPUI's xattr 0.2.3 (via zed-async-tar) still uses. Cargo.toml keeps libc at 0.2.186 for that chain. Remove this rule together with the libc pin once GPUI no longer needs it.",
+      "description": "dbus-secret-service 4.2.0 requires libc >= 0.2.191. libc 0.2.190 removed the Linux libc::ENOATTR alias that GPUI's xattr 0.2.3 (via zed-async-tar) still uses, so Cargo.toml keeps libc at 0.2.186. Remove this rule together with the libc pin once GPUI no longer needs it.",
       "matchManagers": ["cargo"],
       "matchPackageNames": ["dbus-secret-service"],
       "allowedVersions": "<4.2.0"
+    },
+    {
+      "description": "getrandom 0.4.4 requires libc >= 0.2.190 (for Redox; Cargo resolves the lock for all targets), past the libc 0.2.186 pin above. Remove this rule together with the libc pin.",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["getrandom"],
+      "allowedVersions": "<0.4.4"
     }
   ]
 }
