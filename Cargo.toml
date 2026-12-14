@@ -20,7 +20,7 @@ rtc = { version = "=0.21.3", default-features = false }
 async-trait = "=0.1.92"
 futures-util = { version = "=0.3.34", default-features = false, features = ["std"] }
 tokio-tungstenite = { version = "=0.30.0", default-features = false, features = ["connect", "rustls-tls-native-roots"] }
-rustls = { version = "=0.23.48", default-features = false, features = ["std", "aws_lc_rs", "tls12"] }
+rustls = { version = "=0.23.49", default-features = false, features = ["std", "aws_lc_rs", "tls12"] }
 rustls-native-certs = { version = "=0.8.5", default-features = false }
 nextcloud-talk-api = { path = "crates/nextcloud-talk-api" }
 talk-core = { path = "crates/talk-core" }
@@ -28,7 +28,7 @@ talk-adapters = { path = "crates/talk-adapters" }
 
 reqwest = { version = "=0.13.5", default-features = false, features = ["rustls", "form", "stream"] }
 percent-encoding = "=2.3.2"
-roxmltree = "=0.21.2"
+roxmltree = "=0.21.3"
 time = { version = "=0.3.55", default-features = false, features = ["parsing"] }
 tokio = { version = "=1.54.1", default-features = false, features = ["rt", "time", "sync", "macros", "net", "io-util", "fs"] }
 serde = { version = "=1.0.230", default-features = false, features = ["std"] }
