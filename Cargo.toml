@@ -53,7 +53,7 @@ tar = { version = "=0.4.46", default-features = false }
 zip = { version = "=9.9.0", default-features = false, features = ["deflate"] }
 # GPUI's pinned xattr/tar chain still uses libc::ENOATTR. Keep the lock
 # resolution at libc 0.2.186 until that upstream chain is updated and compiled.
-gpui = { version = "=0.2.2", default-features = false, features = ["font-kit", "x11"] }
+gpui = { version = "=0.3.0", default-features = false, features = ["font-kit", "x11"] }
 unicode-segmentation = "=1.14.0"
 # Pure bounded message formatting; no HTML renderer or external resource loading.
 pulldown-cmark = { version = "=0.13.6", default-features = false }
