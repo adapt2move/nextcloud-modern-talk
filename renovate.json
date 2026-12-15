@@ -1,5 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate is disabled for this repository. Dependency updates are applied manually, including the GPUI 0.3.0 migration (vendored and patched GPUI cannot follow crate bumps). Remove \"enabled\": false to turn it back on.",
+  "enabled": false,
   "ignorePaths": ["vendor/**", "tools/release/notices/**"],
   "packageRules": [
     {
